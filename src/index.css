@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f2f4f6;
+  --card: #ffffff;
+  --text: #191919;
+  --muted: #8b95a1;
+  --border: #e8eaed;
+  --primary: #3182f6;
+  --primary-hover: #1b6ef3;
+  --danger: #f04452;
+  --danger-hover: #d63a47;
+  --success: #0cc36e;
+  --warning: #ff8a00;
+  --accent: #f59e0b;
+  --card-shadow: 0 1px 4px rgba(0,0,0,0.06), 0 0 1px rgba(0,0,0,0.04);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+input {
+  font-family: inherit;
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 1; }
+  70% { transform: scale(2.2); opacity: 0; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+.pulse-dot {
+  position: relative;
+}
+
+.pulse-dot::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: #2563eb;
+  animation: pulse-ring 1.6s ease-out infinite;
+}
